@@ -1,0 +1,71 @@
+# ==========================
+#  Python
+# ==========================
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.pyo
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Pydantic / MyPy caches
+.mypy_cache/
+.pytest_cache/
+.pytype/
+.dmypy.json
+
+# VSCode & PyCharm
+.vscode/
+.idea/
+
+# Byte-compiled
+*.pyc
+
+# Logs
+*.log
+
+# Environments
+.env
+.env.*
+*.env
+
+# Built files
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Coverage
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# ==========================
+#  Docker
+# ==========================
+docker-compose.override.yml
+*.pid
+
+# ==========================
+#  OS / System
+# ==========================
+.DS_Store
+Thumbs.db
+
+# ==========================
+#  Node (if frontend included)
+# ==========================
+node_modules/
+npm-debug.log
+yarn-error.log

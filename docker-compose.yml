@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  # Servicio de base de datos PostgreSQL
+  db:
+    image: postgres:14        # Imagen oficial de PostgreSQL versión 14
+    restart: always           # Reinicia el contenedor si falla
+    environment:
+      POSTGRES_USER: postgres        # Usuario por defecto
+      POSTGRES_PASSWORD: 1234        # Contraseña del usuario
+      POSTGRES_DB: gymdb             # Base de datos a crear
+    ports:
+      - "5432:5432"          # Expone PostgreSQL al host
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # Volumen para persistencia de datos
+
+  # Servicio de la API en FastAPI
+  api:
+    build: .                  # Construye la imagen usando el Dockerfile del proyecto
+    depends_on:
+      - db                    # Asegura que la BD inicie antes que la API
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:1234@db:5432/gymdb
+      # URL usada por SQLAlchemy/FastAPI para conectarse al contenedor "db"
+    ports:
+      - "8000:8000"           # Expone la API en el puerto 8000
+
+# Volumen persistente para PostgreSQL
+volumes:
+  pgdata:
